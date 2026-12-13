@@ -1,27 +1,8 @@
 // Adapted from David Haz, React Bits CircularCarousel. See REACT-BITS-LICENSE.md.
 // https://github.com/DavidHDev/react-bits/tree/main/src/content/Components/CircularCarousel
 const DRAG_THRESHOLD = 5
-const SPRING = 118
-const TO_RAD = Math.PI / 180;
-
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const wrap = degrees => ((((degrees + 180) % 360) + 360) % 360) - 180;
-
-function settle(state,remaining){
-  const damping = 2 * Math.sqrt(SPRING);
-  while (remaining > 0) {
-    const h = Math.min(remaining, 1 / 240);
-    const accel = SPRING * (state.target - state.angle) - damping * state.velocity;
-    state.velocity += accel * h;
-    state.angle += state.velocity * h;
-    remaining -= h;
-  }
-  if (Math.abs(state.target - state.angle) < 0.004 && Math.abs(state.velocity) < 0.03) {
-    state.angle = state.target;
-    state.velocity = 0;
-    state.target = null
-  }
-}
 
 // React Bits cylinder preset in design pixels. Scale the entire scene together.
 const cardSize=220
@@ -89,38 +70,68 @@ export function mountRing(projects){
  const caption=document.querySelector('.current')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const step=360/cards.length
- const state={angle:reduced?0:-44,velocity:0,target:0}
- let raf=0,last=0,active=-1,drag=null
+ // Only the rotor moves. Keep both faces painted and let the browser
+ // interpolate the transform, including across the 0/360 degree boundary.
+ const rotation=a=>'rotateY('+a+'deg)'
+ let angle=reduced?0:-44, target=null, motion=null
+ let raf=0, active=-1, drag=null, velocity=0
+ function label(a){
+  const index=((Math.round(-a/step)%cards.length)+cards.length)%cards.length
+  if(index===active)return
+  active=index
+  const project=projects.find(p=>p.id===slides[index][0])
+  caption.href='#/'+project.id
+  caption.textContent=project.name+'   ·   '+project.year
+ }
  function render(){
-  rotor.style.transform='rotateY('+state.angle+'deg)'
-  cards.forEach((card,i)=>{
-   const facing=Math.cos((i*step+state.angle)*TO_RAD)
-   card.style.setProperty('--shade',(.42*Math.pow((1-facing)/2,1.25)).toFixed(3))
-  })
-  const index=((Math.round(-state.angle/step)%cards.length)+cards.length)%cards.length
-  if(index!==active){
-   active=index
-   const project=projects.find(p=>p.id===slides[index][0])
-   caption.href='#/'+project.id
-   caption.textContent=project.name+'   ·   '+project.year
-  }
- }
- function tick(time){
   raf=0
-  if(state.target!==null){
-   if(reduced){state.angle=state.target;state.target=null}
-   else settle(state,last?Math.min(.05,(time-last)/1000):1/60)
-  }
-  last=time
+  rotor.style.transform=rotation(angle)
+  label(angle)
+ }
+ function stop(){
+  cancelAnimationFrame(raf)
+  raf=0
+  if(!motion)return
+  // Timing progress already includes the easing curve.
+  angle+=(target-angle)*(motion.effect.getComputedTiming().progress??0)
+  motion.onfinish=null
+  motion.cancel()
+  motion=null
+  target=null
   render()
-  if(state.target!==null)raf=requestAnimationFrame(tick)
  }
- function focus(target){
-  state.target=target
-  last=0
-  if(!raf)raf=requestAnimationFrame(tick)
+ function focus(to){
+  stop()
+  const distance=Math.abs(to-angle)/step
+  if(reduced||distance<.001||!rotor.animate){
+   angle=to
+   render()
+   return
+  }
+  target=to
+  const duration=clamp(285+145*Math.sqrt(distance),285,650)
+  motion=rotor.animate([{transform:rotation(angle)},{transform:rotation(to)}],
+   {duration,easing:'cubic-bezier(.22,.68,.24,1)',fill:'both'})
+  const current=motion
+  function track(){
+   if(motion!==current)return
+   const progress=current.effect.getComputedTiming().progress??0
+   label(angle+(to-angle)*progress)
+   if(progress<1)raf=requestAnimationFrame(track)
+  }
+  raf=requestAnimationFrame(track)
+  current.onfinish=()=>{
+   if(motion!==current)return
+   cancelAnimationFrame(raf)
+   angle=to
+   motion=target=null
+   render()
+   current.cancel()
+  }
  }
- function turn(dir){focus((state.target??Math.round(state.angle/step)*step)-dir*step)}
+ function turn(dir){
+  if(!drag)focus((target??Math.round(angle/step)*step)-dir*step)
+ }
  document.querySelectorAll('[data-turn]').forEach(btn=>btn.onclick=()=>turn(Number(btn.dataset.turn)))
  wheel.onkeydown=e=>{
   if(e.key==='Enter')caption.click()
@@ -133,8 +144,8 @@ export function mountRing(projects){
   if(e.button!==0||drag)return
   const card=e.target.closest('.slide')
   drag={id:e.pointerId,start:e.clientX,x:e.clientX,time:e.timeStamp,index:cards.indexOf(card),moved:false}
-  state.target=null
-  state.velocity=0
+  stop()
+  velocity=0
   wheel.setPointerCapture(e.pointerId)
  }
  wheel.onpointermove=e=>{
@@ -142,22 +153,23 @@ export function mountRing(projects){
   if(!drag.moved&&Math.abs(e.clientX-drag.start)<DRAG_THRESHOLD)return
   drag.moved=true
   const delta=(e.clientX-drag.x)*step/((cardSize+gap)*scale)
-  state.angle+=delta
-  state.velocity=clamp(delta*1000/Math.max(e.timeStamp-drag.time,8),-320,320)
+  angle+=delta
+  velocity=clamp(delta*1000/Math.max(e.timeStamp-drag.time,8),-320,320)
   drag.x=e.clientX
   drag.time=e.timeStamp
-  render()
+  if(!raf)raf=requestAnimationFrame(render)
  }
  wheel.onpointercancel=wheel.onpointerup=e=>{
   if(drag?.id!==e.pointerId)return
   const {moved,index,time}=drag
   drag=null
+  if(raf){cancelAnimationFrame(raf);render()}
   if(!moved&&index>=0&&e.type==='pointerup'){
    if(index===active)caption.click()
-   else focus(state.angle-wrap(state.angle+index*step))
+   else focus(angle-wrap(angle+index*step))
   }else{
-   if(e.timeStamp-time>90)state.velocity=0
-   focus(Math.round((state.angle+state.velocity*.18)/step)*step)
+   if(e.timeStamp-time>90)velocity=0
+   focus(Math.round((angle+velocity*.18)/step)*step)
   }
  }
  const observer=new ResizeObserver(resize)
@@ -165,5 +177,5 @@ export function mountRing(projects){
  observer.observe(wheel)
  render()
  focus(0)
- return ()=>{observer.disconnect();cancelAnimationFrame(raf)}
+ return ()=>{observer.disconnect();stop()}
 }

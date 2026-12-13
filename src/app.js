@@ -1,4 +1,4 @@
-import {ringHTML,mountRing} from './ring.js?v=4'
+import {ringHTML,mountRing} from './ring.js?v=5'
 import {plate,bindImages,photo,hydrateImages} from './images.js?v=4'
 let disposeRing
 import {demo,bindDemo} from './demo.js'

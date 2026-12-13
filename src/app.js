@@ -1,3 +1,4 @@
+import {demo,bindDemo} from './demo.js'
 import {projects} from './projects.js'
 import {journal} from './journal.js'
 import {profile} from './profile.js'
@@ -67,7 +68,7 @@ function bio(){
 function detail(p,history){
  const next=projects[(projects.indexOf(p)+1)%projects.length]
  const tabs=journal[p.id]?'<nav class="tabs"><a aria-current="'+!history+'" href="#/'+p.id+'">'+t('项目','Case study','Progetto')+'</a><a aria-current="'+history+'" href="#/'+p.id+'/journal">'+log()+'</a></nav>':''
- const chapters=p.chapters.map(([heading,body,img])=>'<article><h2>'+t(...heading)+'</h2><p>'+t(...body)+'</p></article>'+(img?'<button class="plate" data-image="'+img+'">'+media(img,t(...heading))+'</button>':'')).join('')
+ const chapters=p.chapters.map(([heading,body,img],i)=>'<article><h2>'+t(...heading)+'</h2><p>'+t(...body)+'</p></article>'+(img?'<button class="plate" data-image="'+img+'">'+media(img,t(...heading))+'</button>':'')+(i===0?demo(p.id,t):'')).join('')
  return '<section class="case"><small>'+p.place+' &nbsp; / &nbsp; '+p.year+'</small><h1>'+p.name+'</h1><p class="lead">'+t(...p.intro)+'</p>'+tabs+
  (history?rows(journal[p.id]):'<div class="cover">'+media(p.cover,p.name)+'</div><div class="role">'+t(...p.role)+'</div>'+chapters)+
  '<div class="end">'+(journal[p.id]&&!history?'<a href="#/'+p.id+'/journal">'+log()+'</a>':'')+'<a href="#/'+next.id+'">'+t('下一项目','Next project','Progetto successivo')+' · '+next.name+'</a></div></section>'
@@ -82,6 +83,7 @@ function render(reset=true){
  get('main').innerHTML=p?detail(p,sub==='journal'&&journal[id]):id==='about'?bio():home()
  get('footer').innerHTML='<a href="#/">© ZHOU YIYI</a><a href="https://github.com/yiyizhou414-11/portfolio_YIYI">GitHub</a>'
  document.querySelectorAll('canvas').forEach(el=>artwork(el))
+ bindDemo(t)
  const cover=get('.cover canvas')
  if(cover&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   function animate(ms){artwork(cover,ms*.00026);frame=requestAnimationFrame(animate)}

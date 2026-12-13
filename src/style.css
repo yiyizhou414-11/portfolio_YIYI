@@ -69,3 +69,26 @@ article{display:block;padding:30px 0}article p,article div{margin-top:14px}artic
 .end{padding-top:24px}.plate{padding:0}dialog{padding:52px 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.demo{padding:4vw;background:#f1f1ef;margin-bottom:4vw}
+.demo h2{margin:10px 0 24px}
+.demo nav{justify-content:flex-start;gap:20px;flex-wrap:wrap}
+.demo button{border-bottom:2px solid transparent}
+.demo button[aria-pressed=true]{border-color:currentColor}
+.stage{padding:36px 0;container-type:inline-size}
+.mock{margin:auto;background:white;max-width:100%;width:940px;padding:clamp(14px,3vw,40px);transition:width .45s}
+.demo[data-id=hypermind] .mock{width:560px}
+.records label{display:flex;gap:18px;align-items:center;padding:12px;border-bottom:1px solid #ddd;cursor:pointer}
+.records input{width:18px;height:18px;accent-color:#203ef5}
+.action{text-align:right;margin-top:20px}
+.action span,.fields strong{display:inline-block;padding:8px 20px;background:#203ef5;color:white;border-radius:5px;font-weight:500}
+.demo[data-step="1"] .action span{outline:2px solid var(--red);outline-offset:5px}
+.fields{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.fields div{display:flex;align-items:center;gap:10px;flex:1 1 210px;min-width:0}
+.fields b{font-weight:400}
+.fields span{padding:8px;border:1px solid #ccc;border-radius:5px;flex:1;min-width:0;overflow-wrap:anywhere}
+.fields strong{margin-left:auto}
+.demo[data-step="1"] .fields{outline:2px dashed var(--red);outline-offset:10px}
+.demo:not([data-step="0"]) .fields b{width:5em;text-align:right}
+.demo[data-id=hyperflow][data-step="2"] .mock{width:350px}
+.demo p{line-height:1.65}
+@media(max-width:560px){.demo nav{gap:14px;font-size:14px}.demo{padding:22px 14px}.stage{padding:24px 0}}

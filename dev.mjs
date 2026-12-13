@@ -1,3 +1,4 @@
+import {execFile} from 'node:child_process'
 import http from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
@@ -11,4 +12,8 @@ http.createServer(async(req,res)=>{
   res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-cache'})
   res.end(data)
  } catch {res.writeHead(404);res.end('Not found')}
-}).listen(4173,'127.0.0.1',()=>console.log('http://localhost:4173/'))
+}).listen(4173,'127.0.0.1',()=>{
+ const url='http://127.0.0.1:4173/'
+ console.log(url)
+ if(process.argv.includes('--open'))execFile('open',[url])
+})

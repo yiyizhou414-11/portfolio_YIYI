@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{--ink:#121211;--line:#cdcdca;--red:#e73914;--edge:4vw}
+body{font:16px/1.5 "Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;margin:0;color:var(--ink);background:#fcfcfa}
+a,button{color:inherit;text-decoration:none;font:inherit;background:none;padding:0;border:0;cursor:pointer}
+button:hover,a:hover,[aria-pressed=true],[aria-current=true]{color:var(--red)}
+button:focus-visible,a:focus-visible{outline:3px solid #294cff;outline-offset:4px}
+header,footer,nav,.row,.filters,.end{display:flex;align-items:center;justify-content:space-between}
+header,footer,.row,#work,.case{margin-inline:var(--edge)}
+header,footer{font-size:15px;min-height:74px}
+header{border-bottom:1px solid var(--ink)}
+nav,.end{gap:24px}
+.mark{font:42px/1 Arial;color:var(--red);width:76px}
+h1,h2,figure,p{margin:0}
+h1{letter-spacing:-.078em;line-height:.98;font-weight:600}
+.hero h1{text-align:center;font-size:18.6vw;white-space:nowrap;margin:1vw 0 1.8vw;transform:scaleX(.997)}
+.hero{overflow:hidden}
+.hero .row{font-weight:500;font-size:clamp(14px,1.26vw,23px)}
+i{font:italic 1.4em Georgia;letter-spacing:-.04em}
+.reel{height:34vw;position:relative;margin:1vw 0 0}
+.reel a{position:absolute;width:18vw;height:23vw;top:3vw;left:calc(41% + var(--x)*8vw);z-index:var(--z);transform:translateY(calc(var(--y)*.19vw)) rotate(calc(var(--x)*7deg));transition:transform .45s cubic-bezier(.2,.85,.3,1);box-shadow:0 4px 16px #0002;background:#eee;overflow:hidden}
+.reel a:nth-child(6){width:22vw;left:39%;background:#ee5027}
+.reel a:nth-child(6) img{object-fit:contain}
+.reel a:is(:hover,:focus-visible){transform:translateY(-2vw) rotate(-3deg) scale(1.1);z-index:16}
+.reel img,.reel canvas,figure>*{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){
+.reel{animation:enter .85s both}
+@keyframes enter{from{opacity:0;transform:translateY(5vw) scale(.85)}}
+.reel a{animation:fan .95s cubic-bezier(.22,.65,.25,1) backwards}
+@keyframes fan{from{left:41%;transform:rotate(0)}}
+}
+#work{padding-top:20px}
+.filters,.tabs{justify-content:flex-start;gap:2vw;border-top:1px solid var(--ink);padding:21px 0;flex-wrap:wrap}
+.filters button,.tabs a{font-size:16px;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw 1.6vw}
+figure{aspect-ratio:1.62;overflow:hidden;background:#f0f0ee}
+figure>*{transition:transform .6s}
+.tile:hover figure>*{transform:scale(1.04)}
+.tile .row{margin:15px 0 4px}
+h2{font-size:clamp(24px,2.65vw,48px);font-weight:500;letter-spacing:-.045em;line-height:1.2}
+small{font:14px/1.55 "SFMono-Regular",Consolas,monospace}
+.tile p{color:#515150}
+footer{margin-top:9vw;border-top:1px solid}
+.case{padding-top:6vw}
+.case h1{font-size:min(10.4vw,170px);margin:20px 0;overflow-wrap:anywhere}
+.lead{font-size:clamp(22px,2.6vw,42px);line-height:1.35;max-width:34em;letter-spacing:-.035em;margin:2vw 0 5vw}
+.cover{background:#eee;display:grid;place-items:center}
+.cover>*{width:100%;max-height:76vh;object-fit:contain;display:block}
+.cover canvas{max-height:none}
+.role{margin:15px 0 5vw;color:#555}
+article{display:grid;grid-template-columns:36% 1fr;gap:6%;padding:4vw 0;border-top:1px solid var(--line)}
+article p{font-size:clamp(18px,1.55vw,25px);max-width:47em;line-height:1.7}
+article div h2{margin-bottom:15px}
+.plate{width:100%;background:#f1f1ef;padding:4vw;cursor:zoom-in;margin-bottom:5vw}
+.plate img{display:block;margin:auto;max-width:100%;max-height:85vh}
+dialog{border:none;background:#ffffffed;max-width:100%;max-height:100%;width:100%;height:100%;padding:3vw;cursor:zoom-out}
+dialog button{position:fixed;top:12px;right:24px;font-size:36px}
+dialog img{width:100%;display:block;max-width:1600px;margin:auto}
+.end{border-top:1px solid;padding-top:2vw;margin-top:4vw;font-size:clamp(17px,2vw,32px);flex-wrap:wrap}
+@media(max-width:700px){
+:root{--edge:5vw}
+header{min-height:62px;font-size:14px}nav{gap:14px}.mark{width:auto;font-size:31px}
+.hero h1{margin:7vw 0 4vw;font-size:18vw}
+.hero .row{font-size:13px}.hero .row span:last-child{display:none}
+.reel{height:56vw;margin-top:9vw;transform:scale(1.5);transform-origin:top center;animation:none}
+.grid{grid-template-columns:1fr;gap:42px}
+.filters{gap:12px 18px;padding:16px 0}.filters button{font-size:14px}
+article{display:block;padding:30px 0}article p,article div{margin-top:14px}article p{font-size:17px}
+.case{padding-top:40px}.lead{margin-bottom:34px}.role{margin-bottom:30px}.tabs{gap:22px}
+.end{padding-top:24px}.plate{padding:0}dialog{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

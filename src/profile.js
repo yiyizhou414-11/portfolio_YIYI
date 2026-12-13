@@ -1,0 +1,11 @@
+export const profile=[
+ ['2026.03 —','JD Retail · AI Product Designer Expert',
+ ['在京东零售，我负责把 B 端设计方法转成 AI 能使用的规则和工具。围绕 HyperMind 和 HyperFlow，我参与知识库构建、产品定义、原型开发和业务验收，追踪设计决策在生成与评审中的表现。','At JD Retail I translate enterprise design practices into rules and tools for AI. My work on HyperMind and HyperFlow spans design knowledge, product definition, prototyping and evaluation with business scenarios.','In JD Retail traduco pratiche di design aziendale in regole e strumenti per l’IA. Per HyperMind e HyperFlow lavoro su conoscenza, definizione del prodotto, prototipi e valutazione in scenari aziendali.']],
+ ['2024.05 — 2026.02','JD Retail · Junior UX Designer',
+ ['参与 AI 工作台从初版到迭代的体验设计，为采销、商家运营与客服场景梳理信息结构、任务流和异常反馈。反复出现的交互问题成为后来建设设计知识库的起点。','I worked on early versions of an AI workspace and mapped navigation, task flows and error recovery for purchasing, merchant operations and customer service. Recurring UX problems informed my later design knowledge work.','Ho contribuito alle prime versioni di uno spazio di lavoro con IA e progettato flussi e gestione degli errori per acquisti, operazioni e assistenza. I problemi ricorrenti hanno orientato il lavoro successivo sulla conoscenza.']],
+ ['2023.03 — 09','NIO · UX Design Intern',['商业采购系统、班车地图与内部数字产品，参与影像和动效制作。','Procurement tools, shuttle maps, internal digital products and motion work.','Strumenti per acquisti, mappe delle navette, prodotti interni e motion design.']],
+ ['2022.05 — 09','MICIA · UX/UI',['参与数字藏品应用从零到一的用户流程、线框、移动与网页端设计。','Flows, wireframes and mobile and web interfaces for a digital collectibles platform.','Flussi, wireframe e interfacce web e mobili per una piattaforma di collezionismo digitale.']],
+ ['2021 — 2024','Politecnico di Milano',['产品服务系统设计硕士 · 米兰设计周受邀参展，2022、2023。','MSc in Product Service System Design · Exhibitor at Milan Design Week, 2022 and 2023.','Laurea magistrale in Product Service System Design · Esposizioni alla Milano Design Week nel 2022 e 2023.']],
+ ['2017 — 2021','Jiangnan University',['江南大学设计学院 · 数字媒体艺术，优秀毕业生。','Digital Media Art · Outstanding graduate, School of Design.','Arte dei media digitali · Riconoscimento al merito, Scuola di Design.']],
+ ['中文 / EN / IT','Lingue',['中文母语、英语熟练、意大利语 A2。','Mandarin native, proficient English, Italian A2.','Cinese madrelingua, inglese avanzato, italiano A2.']]
+]

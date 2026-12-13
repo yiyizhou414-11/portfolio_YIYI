@@ -1,5 +1,5 @@
-import {ringHTML,mountRing} from './ring.js'
-import {plate,bindImages} from './images.js'
+import {ringHTML,mountRing} from './ring.js?v=4'
+import {plate,bindImages,photo,hydrateImages} from './images.js?v=4'
 let disposeRing
 import {demo,bindDemo} from './demo.js'
 import {projects} from './projects.js?v=3'
@@ -17,7 +17,7 @@ let filter=-1
 let frame
 const media=(key,alt)=>['mind','flow','sound'].includes(key)
  ? '<canvas width="1100" height="680" data-art="'+key+'" aria-label="'+alt+'"></canvas>'
- : '<img draggable="false" src="assets/'+key+'.webp?v=3" alt="'+alt+'">'
+ : photo(key,alt)
 function artwork(canvas,phase=0){
  const c=canvas.getContext('2d'), key=canvas.dataset.art
  c.save()
@@ -88,6 +88,7 @@ function render(reset=true){
  get('footer').innerHTML='<a href="#/">© ZHOU YIYI</a><a href="https://github.com/yiyizhou414-11/portfolio_YIYI">GitHub</a>'
  document.querySelectorAll('canvas').forEach(el=>artwork(el))
  disposeRing=mountRing(projects)
+ hydrateImages()
  bindDemo(t)
  const cover=get('.cover canvas')
  if(cover&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -111,6 +112,7 @@ document.addEventListener('click',event=>{
   filter=Number(group)
   document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b===el))
   get('#gallery').innerHTML=gallery()
+  hydrateImages()
   document.querySelectorAll('#gallery canvas').forEach(el=>artwork(el))
  }
  if(!event.defaultPrevented&&el.hash&&el.hash===location.hash)render()

@@ -70,13 +70,20 @@ article{display:block;padding:30px 0}article p,article div{margin-top:14px}artic
 .demo[data-id=hyperflow][data-step="2"] .mock{width:350px}
 .demo p{line-height:1.65}
 @media(max-width:560px){.demo nav{gap:14px;font-size:14px}.demo{padding:22px 14px}.stage{padding:24px 0}}
-.wheel{position:relative;height:36vw;touch-action:pan-y;user-select:none;cursor:grab;isolation:isolate}
+.wheel{height:clamp(275px,33vw,570px);position:relative;touch-action:pan-y;user-select:none;cursor:grab;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .wheel:active{cursor:grabbing}
-.slide{position:absolute;top:47%;left:50%;width:23vw;height:19vw;background:white;box-shadow:0 4px 14px #15151518;overflow:hidden;border-radius:3px}
-.slide>*{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
-.slide[data-key=makers]{background:#ec5024}
-.slide[data-key=makers] img,.slide[data-key=mobile] img{object-fit:contain}
-.slide[data-key=craft] img{object-position:center 23%}
+.scene{position:absolute;left:50%;top:51%;width:0;height:0;perspective:2500px}
+.camera,.rotor,.slide{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.slide>img,.slide>canvas{display:none}
+.strip{position:absolute;top:-110px;height:220px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;outline:1px solid transparent}
+.strip::before{content:"";position:absolute;left:var(--offset);width:220px;height:220px;background:var(--paper,#fff) var(--picture,none) center/var(--fit,contain) no-repeat}
+.strip::after{content:"";position:absolute;inset:0;background:rgba(250,250,248,var(--shade));box-shadow:inset 0 1px #1111,inset 0 -1px #1111}
+.slide[data-key=makers]{--paper:#eb5025}
+.slide[data-key=perif]{--paper:#0c34b1}
+.slide[data-key=nio]{--paper:#bcf2f5}
+.slide[data-key=red]{--paper:#000}
+.slide[data-key=mind],.slide[data-key=flow],.slide[data-key=space],.slide[data-key=craft]{--fit:cover}
+.slide[data-key=craft] .strip::before{background-position:center 21%}
 .dial{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 3vw}
 .dial button{border:1px solid #aaa;border-radius:50%;width:40px;height:40px;line-height:32px;font:26px Arial;transition:background .25s,color .25s}
 .dial button:hover{background:var(--ink);color:white}
@@ -122,8 +129,7 @@ body:has(dialog[open]){overflow:hidden}
  dialog[open] img{animation:arrive .25s ease-out}
 }
 @media(max-width:700px){
- .wheel{height:76vw}
- .slide{width:47vw;height:39vw}
+ .wheel{height:clamp(210px,62vw,330px)}
  .statement,.bio,.plates.double{display:block}
  .statement,.bio{padding:32px 0}
  .statement p,.bio p{margin-top:20px}

@@ -15,9 +15,74 @@ const captions={
  space:['空间标识和场景效果图','Wayfinding and spatial renders','Segnaletica e viste dello spazio']
 }
 const base='https://yiyizhou414-11.github.io/portfolio_YIYI/assets/'
+const raw='https://raw.githubusercontent.com/yiyizhou414-11/portfolio_YIYI/main/assets/'
+const ready=new Map()
+let previews
+const sources=key=>['assets/'+key+'.webp?v=4',raw+key+'.webp']
+
+export function photo(key,label){
+ return '<img draggable="false" data-photo="'+key+'" alt="'+label+'">'
+}
+
+// Share one request per asset across the ring, grid, project page and viewer.
+// A slow original can replace a decoded preview, never the other way round.
+function loadPhoto(key){
+ if(ready.has(key))return ready.get(key)
+ const record={url:null,targets:new Set(),rank:0}
+ ready.set(key,record)
+ function deliver(url,rank){
+  if(rank<=record.rank)return
+  record.rank=rank
+  record.url=url
+  for(const img of record.targets){
+   if(img.isConnected)img.src=url
+  }
+  if(rank===3)record.targets.clear()
+ }
+ async function decode(url,rank){
+  const photo=new Image()
+  photo.src=url
+  await photo.decode()
+  deliver(url,rank)
+ }
+ async function preview(){
+  if(record.rank)return
+  try{
+   previews??=import('./previews.js?v=4')
+   const src=(await previews).default[key]
+   if(src)await decode(src,1)
+  }catch{previews=null}
+ }
+ const [primary,secondary]=sources(key)
+ let backup
+ function alternate(){
+  if(record.rank>=2)return
+  backup??=decode(secondary,2).catch(preview)
+ }
+ const timer=setTimeout(preview,2000)
+ const timeout=setTimeout(alternate,6000)
+ decode(primary,3).catch(()=>{alternate();preview()}).finally(()=>{
+  clearTimeout(timer)
+  clearTimeout(timeout)
+ })
+ return record
+}
+function attach(img,key){
+ const record=loadPhoto(key)
+ if(record.url)img.src=record.url
+ if(record.rank<3)record.targets.add(img)
+}
+export function hydrateImages(){
+ for(const record of ready.values()){
+  for(const img of record.targets)if(!img.isConnected)record.targets.delete(img)
+ }
+ for(const img of document.querySelectorAll('img[data-photo]:not([src])')){
+  attach(img,img.dataset.photo)
+ }
+}
 export function plate(key,t){
  const label=t(...captions[key])
- return '<figure class="plate '+key+'"><button data-image="'+key+'"><img src="assets/'+key+'.webp?v=3" alt="'+label+'"></button><figcaption>'+label+'</figcaption></figure>'
+ return '<figure class="plate '+key+'"><button data-image="'+key+'">'+photo(key,label)+'</button><figcaption>'+label+'</figcaption></figure>'
 }
 export function bindImages(dialog,t){
  const img=dialog.querySelector('img')
@@ -26,23 +91,18 @@ export function bindImages(dialog,t){
  const close=()=>dialog.close()
  dialog.querySelector('#close').onclick=close
  img.onclick=()=>img.classList.toggle('zoom')
- document.addEventListener('error',e=>{
-  const target=e.target
-  if(!(target instanceof HTMLImageElement))return
-  const file=new URL(target.src).pathname.split('/').pop()
-  if(!/^[a-z]+\.webp$/.test(file))return
-  if(!target.src.startsWith('https://raw.githubusercontent.com/')){
-   target.src='https://raw.githubusercontent.com/yiyizhou414-11/portfolio_YIYI/main/assets/'+file
-  }
- },true)
+ dialog.addEventListener('close',()=>{
+  for(const record of ready.values())record.targets.delete(img)
+  img.removeAttribute('src')
+ })
  document.addEventListener('click',e=>{
   const button=e.target.closest('[data-image]')
   if(!button)return
   const key=button.dataset.image
   img.classList.remove('zoom')
   img.alt=t(...captions[key])
-  img.src=button.querySelector('img').src
-  original.href=base+key+'.webp?v=3'
+  attach(img,key)
+  original.href=base+key+'.webp?v=4'
   original.textContent=t('查看原图','Open image','Apri immagine')
   copy.textContent=t('复制图片链接','Copy link','Copia link')
   copy.onclick=async()=>{

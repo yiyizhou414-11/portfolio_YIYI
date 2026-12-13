@@ -23,6 +23,11 @@ function settle(state,remaining){
   }
 }
 
+// React Bits cylinder preset in design pixels. Scale the entire scene together.
+const cardSize=220
+const gap=25
+const tiles=8
+const overlap=2.5
 const slides=[
  ['double','makers'],['hypermind','mind'],['gps','nio'],['perif','space'],
  ['double','ceramic'],['local','red'],['hyperflow','flow'],['double','craft'],
@@ -30,33 +35,67 @@ const slides=[
 ]
 export function ringHTML(t,media){
  const cards=slides.map(([id,key])=>'<div class="slide" data-key="'+key+'">'+media(key,id)+'</div>').join('')
- return '<div class="wheel" tabindex="0" role="region" aria-label="'+t('拖动或使用左右键浏览作品','Drag or use arrow keys to browse','Trascina o usa le frecce')+'">'+cards+'</div>'+
+ return '<div class="wheel" tabindex="0" role="region" aria-label="'+t('拖动或使用左右键浏览作品','Drag or use arrow keys to browse','Trascina o usa le frecce')+'"><div class="scene"><div class="camera"><div class="rotor">'+cards+'</div></div></div></div>'+
  '<div class="dial"><button data-turn="-1" aria-label="'+t('上一张','Previous','Precedente')+'">‹</button><a class="current" href="#/double"></a><button data-turn="1" aria-label="'+t('下一张','Next','Successiva')+'">›</button></div>'
+}
+// Each strip follows the arc. Its reverse uses the opposite crop so that
+// the lettering stays readable when the card travels behind the front row.
+function bend(card,radius){
+ const source=card.firstElementChild
+ const paint=()=>{
+  const url=source instanceof HTMLCanvasElement?source.toDataURL():source.src
+  card.style.setProperty('--picture','url("'+url+'")')
+ }
+ if(source instanceof HTMLImageElement)source.onload=paint
+ else paint()
+ const length=cardSize/tiles
+ for(let i=0;i<tiles;i++){
+  const start=i*length-(i?overlap/2:0)
+  const end=(i+1)*length+(i<tiles-1?overlap/2:0)
+  const angle=((start+end)/2-cardSize/2)/radius
+  const x=radius*Math.sin(angle)
+  const z=radius*(Math.cos(angle)-1)
+  for(const reverse of [false,true]){
+   const strip=document.createElement('div')
+   strip.className=reverse?'strip reverse':'strip'
+   strip.style.width=(end-start)+'px'
+   strip.style.left=-(end-start)/2+'px'
+   strip.style.transform='translate3d('+x+'px,0,'+z+'px) rotateY('+angle+'rad)'+(reverse?' rotateY(180deg)':'')
+   const left=(reverse?i===tiles-1:i===0)?'12px':'0'
+   const right=(reverse?i===0:i===tiles-1)?'12px':'0'
+   strip.style.borderRadius=[left,right,right,left].join(' ')
+   strip.style.setProperty('--offset',(reverse?end-cardSize:-start)+'px')
+   card.append(strip)
+  }
+ }
 }
 export function mountRing(projects){
  const wheel=document.querySelector('.wheel')
  if(!wheel)return
- const cards=Array.from(wheel.children)
+ const scene=wheel.querySelector('.scene')
+ const rotor=wheel.querySelector('.rotor')
+ const cards=Array.from(rotor.children)
+ const radius=cards.length*(cardSize+gap)/(2*Math.PI)
+ let scale
+ function resize(){
+  scale=Math.min(wheel.clientHeight/306,wheel.clientWidth/(wheel.clientWidth<700?526:840))
+  scene.style.transform='scale('+scale+')'
+ }
+ wheel.querySelector('.camera').style.transform='translateZ('+(-radius)+'px) rotateX(-5deg)'
+ cards.forEach((card,i)=>{
+  card.style.transform='rotateY('+(i*360/cards.length)+'deg) translateZ('+radius+'px)'
+  bend(card,radius)
+ })
  const caption=document.querySelector('.current')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const step=360/cards.length
  const state={angle:reduced?0:-44,velocity:0,target:0}
  let raf=0,last=0,active=-1,drag=null
  function render(){
-  const width=wheel.clientWidth
-  const radius=width*(width<700?.59:.389)
-  const tilt=width<700?.22:.204
+  rotor.style.transform='rotateY('+state.angle+'deg)'
   cards.forEach((card,i)=>{
-   const world=wrap(i*step+state.angle)
-   const radians=world*TO_RAD
-   const facing=Math.cos(radians)
-   const depth=1/(1.18-.18*facing)
-   const x=radius*Math.sin(radians)*depth
-   const y=radius*tilt*facing*depth
-   const yaw=Math.asin(Math.sin(radians))*0.83
-   card.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) scale('+depth+') perspective(1100px) rotateX(-10deg) rotateY('+yaw+'rad)'
-   card.style.zIndex=Math.round((facing+1)*100)
-   card.style.opacity=1-.47*Math.pow((1-facing)/2,1.25)
+   const facing=Math.cos((i*step+state.angle)*TO_RAD)
+   card.style.setProperty('--shade',(.42*Math.pow((1-facing)/2,1.25)).toFixed(3))
   })
   const index=((Math.round(-state.angle/step)%cards.length)+cards.length)%cards.length
   if(index!==active){
@@ -102,7 +141,7 @@ export function mountRing(projects){
   if(drag?.id!==e.pointerId)return
   if(!drag.moved&&Math.abs(e.clientX-drag.start)<DRAG_THRESHOLD)return
   drag.moved=true
-  const delta=(e.clientX-drag.x)*step/cards[0].offsetWidth
+  const delta=(e.clientX-drag.x)*step/((cardSize+gap)*scale)
   state.angle+=delta
   state.velocity=clamp(delta*1000/Math.max(e.timeStamp-drag.time,8),-320,320)
   drag.x=e.clientX
@@ -121,7 +160,8 @@ export function mountRing(projects){
    focus(Math.round((state.angle+state.velocity*.18)/step)*step)
   }
  }
- const observer=new ResizeObserver(render)
+ const observer=new ResizeObserver(resize)
+ resize()
  observer.observe(wheel)
  render()
  focus(0)

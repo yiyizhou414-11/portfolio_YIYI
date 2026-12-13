@@ -1,6 +1,6 @@
 import {demo,bindDemo} from './demo.js'
 import {projects} from './projects.js'
-import {journal} from './journal.js'
+import {journal} from './journal.js?v=2'
 import {profile} from './profile.js'
 const codes=['zh-CN','en','it']
 let lang=Math.max(0,codes.indexOf(localStorage.getItem('lang')))

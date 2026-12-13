@@ -1,7 +1,10 @@
+import {ringHTML,mountRing} from './ring.js'
+import {plate,bindImages} from './images.js'
+let disposeRing
 import {demo,bindDemo} from './demo.js'
-import {projects} from './projects.js'
+import {projects} from './projects.js?v=3'
 import {journal} from './journal.js?v=2'
-import {profile} from './profile.js'
+import {profile} from './profile.js?v=3'
 const codes=['zh-CN','en','it']
 let lang=Math.max(0,codes.indexOf(localStorage.getItem('lang')))
 const t=(...words)=>words[lang]
@@ -9,12 +12,12 @@ const get=q=>document.querySelector(q)
 const work=()=>t('作品','Work','Progetti')
 const about=()=>t('关于我','About','Profilo')
 const log=()=>t('阶段记录','Milestones','Percorso')
-const groups=[['AI 产品','AI products','Prodotti IA'],['交互设计','UX design','Design UX'],['服务设计','Service design','Servizi'],['视觉实验','Visual studies','Studi visivi']]
+const groups=[['企业 AI','Enterprise AI','IA aziendale'],['数字产品','Digital products','Prodotti digitali'],['社区与服务','Community & service','Comunità e servizi']]
 let filter=-1
 let frame
 const media=(key,alt)=>['mind','flow','sound'].includes(key)
  ? '<canvas width="1100" height="680" data-art="'+key+'" aria-label="'+alt+'"></canvas>'
- : '<img src="assets/'+key+'.webp" alt="'+alt+'">'
+ : '<img draggable="false" src="assets/'+key+'.webp?v=3" alt="'+alt+'">'
 function artwork(canvas,phase=0){
  const c=canvas.getContext('2d'), key=canvas.dataset.art
  c.save()
@@ -44,36 +47,37 @@ function artwork(canvas,phase=0){
  }
  c.restore()
 }
-function reel(){
- const keys=['show','red','nio','flow','film','ds','mind','poster','mobile','game','sound']
- const links=['double','local','gps','hyperflow','studio','double','hypermind','studio','local','qingtian','perif']
- return '<div class="reel">'+keys.map((key,i)=>{
- const n=i-5
- return '<a style="--x:'+n+';--y:'+n*n+';--z:'+(10-Math.abs(n))+'" href="#/'+links[i]+'" aria-label="'+links[i]+'">'+media(key,links[i])+'</a>'
- }).join('')+'</div>'
-}
 function gallery(){
  return '<div class="grid">'+projects.filter(p=>filter===-1||filter===p.group).map(p=>
- '<a class="tile" href="#/'+p.id+'"><figure>'+media(p.cover,p.name)+'</figure><div class="row"><h2>'+p.name+'</h2><small>'+p.year+'</small></div><p>'+t(...p.intro)+'</p></a>').join('')+'</div>'
+ '<a class="tile" href="#/'+p.id+'"><figure class="art-'+p.cover+'">'+media(p.cover,p.name)+'</figure><div class="row"><h2>'+p.name+'</h2><small>'+p.year+'</small></div><p>'+t(...p.intro)+'</p></a>').join('')+'</div>'
 }
 function home(){
- return '<section class="hero"><h1>ZHOU YIYI</h1><div class="row"><span>AI Product Designer Expert</span><i>Milano &nbsp; / &nbsp; Beijing</i><span>2022 — 2026</span></div>'+reel()+'</section><section id="work"><div class="filters">'+[[ '全部作品','All work','Tutti'],...groups].map((g,i)=>'<button data-group="'+(i-1)+'" aria-pressed="'+(i-1===filter)+'">'+t(...g)+'</button>').join('')+'</div><div id="gallery">'+gallery()+'</div></section>'
+ return '<section class="hero"><h1>ZHOU YIYI</h1><div class="row"><span>AI Product Designer Expert</span><i>Milano &nbsp; / &nbsp; Beijing</i><span>'+t('拖动浏览作品','Drag to explore','Trascina per esplorare')+'</span></div>'+ringHTML(t,media)+'</section><section id="work"><div class="statement"><i>周伊依</i><p>'+t('我在北京设计企业 AI 产品。在米兰，我从手艺人的工坊和社区说唱文化里学习服务设计。两种工作都从同一个问题开始，怎样把一个人凭经验做出的判断，变成更多人能用的方法？','I design enterprise AI in Beijing. In Milan I studied how craft workshops and rap culture shape neighbourhoods. Both begin with a question. How can one person’s know-how become a method others can use?','Progetto prodotti di IA per le imprese a Pechino. A Milano ho studiato il ruolo delle botteghe e del rap nei quartieri. Come trasformare l’esperienza di una persona in un metodo utile a molti?')+'</p></div><div class="filters">'+[[ '全部作品','All work','Tutti'],...groups].map((g,i)=>'<button data-group="'+(i-1)+'" aria-pressed="'+(i-1===filter)+'">'+t(...g)+'</button>').join('')+'</div><div id="gallery">'+gallery()+'</div></section>'
 }
 function rows(items){
  return items.map(([date,title,body])=>'<article><small>'+date+'</small><div><h2>'+(Array.isArray(title)?t(...title):title)+'</h2><p>'+t(...body)+'</p></div></article>').join('')
 }
 function bio(){
- return '<section class="case"><h1>ZHOU YIYI</h1><p class="lead">'+t('周伊依，现居北京。从江南大学的数字媒体艺术到米兰的服务设计，我一直在研究人如何使用复杂系统。现在我在京东零售设计 AI 产品。','I’m a designer in Beijing. From digital media at Jiangnan University to service design in Milan, I’ve studied how people use complex systems. Today I design AI products at JD Retail.','Sono una designer a Pechino. Dai media digitali alla Jiangnan University al design dei servizi a Milano, ho studiato come le persone usano sistemi complessi. Oggi progetto prodotti con IA in JD Retail.')+'</p>'+rows(profile)+'</section>'
+ const lead=t('我在三个地方学会了三种看问题的方法。','Three places shaped how I design.','Tre luoghi hanno formato il mio modo di progettare.')
+ const story=t('在无锡学数字媒体艺术时，我用手绘、三维和动效训练自己看细节。在米兰，我把镜头转向人，跟着一位年轻创作者走进工坊，再把她遇到的每个人都画进服务蓝图。','In Wuxi I learned to notice detail through drawing, 3D and motion. In Milan I turned the camera towards people, following a young maker into a workshop and mapping everyone she might meet.','A Wuxi ho imparato a osservare i dettagli attraverso disegno, 3D e animazione. A Milano ho rivolto lo sguardo alle persone, seguendo il percorso di una giovane creativa in bottega e mappando gli incontri.')
+ const now=t('2023 年在蔚来，我开始测试 AI 能不能稳定复现品牌视觉。现在在北京，我把同样的实验方法用在更复杂的任务上，亲手搭原型、写评审规则，再拿真实页面检查 AI 究竟学会了什么。','At NIO in 2023 I tested whether AI could reproduce a brand’s visual language consistently. Today in Beijing I build prototypes, write review rules and use real screens to test what a model has learned.','Nel 2023 in NIO ho verificato se l’IA potesse riprodurre con costanza il linguaggio di un marchio. Oggi a Pechino costruisco prototipi, scrivo regole di revisione e metto alla prova i modelli su schermate reali.')
+ return '<section class="case"><h1>ZHOU YIYI</h1><p class="lead">'+lead+'</p><div class="bio">'+plate('show',t)+'<div><p>'+story+'</p><p>'+now+'</p></div></div>'+rows(profile)+'</section>'
 }
 function detail(p,history){
  const next=projects[(projects.indexOf(p)+1)%projects.length]
  const tabs=journal[p.id]?'<nav class="tabs"><a aria-current="'+!history+'" href="#/'+p.id+'">'+t('项目','Case study','Progetto')+'</a><a aria-current="'+history+'" href="#/'+p.id+'/journal">'+log()+'</a></nav>':''
- const chapters=p.chapters.map(([heading,body,img],i)=>'<article><h2>'+t(...heading)+'</h2><p>'+t(...body)+'</p></article>'+(img?'<button class="plate" data-image="'+img+'">'+media(img,t(...heading))+'</button>':'')+(i===0?demo(p.id,t):'')).join('')
+ const chapters=p.chapters.map(([heading,body,img],i)=>{
+  const images=img?[img].flat():[]
+  return '<article><h2>'+t(...heading)+'</h2><p>'+t(...body)+'</p></article>'+
+   (i===0?demo(p.id,t):'')+
+   '<div class="plates '+p.id+'">'+images.map(key=>plate(key,t)).join('')+'</div>'
+ }).join('')
  return '<section class="case"><small>'+p.place+' &nbsp; / &nbsp; '+p.year+'</small><h1>'+p.name+'</h1><p class="lead">'+t(...p.intro)+'</p>'+tabs+
- (history?rows(journal[p.id]):'<div class="cover">'+media(p.cover,p.name)+'</div><div class="role">'+t(...p.role)+'</div>'+chapters)+
+ (history?rows(journal[p.id]):'<div class="role">'+t(...p.role)+'</div><div class="cover art-'+p.cover+'">'+(p.group?plate(p.cover,t):media(p.cover,p.name))+'</div>'+chapters)+
  '<div class="end">'+(journal[p.id]&&!history?'<a href="#/'+p.id+'/journal">'+log()+'</a>':'')+'<a href="#/'+next.id+'">'+t('下一项目','Next project','Progetto successivo')+' · '+next.name+'</a></div></section>'
 }
 function render(reset=true){
+ disposeRing?.()
  cancelAnimationFrame(frame)
  const [,id,sub]=location.hash.split('/')
  const p=projects.find(item=>item.id===id)
@@ -83,6 +87,7 @@ function render(reset=true){
  get('main').innerHTML=p?detail(p,sub==='journal'&&journal[id]):id==='about'?bio():home()
  get('footer').innerHTML='<a href="#/">© ZHOU YIYI</a><a href="https://github.com/yiyizhou414-11/portfolio_YIYI">GitHub</a>'
  document.querySelectorAll('canvas').forEach(el=>artwork(el))
+ disposeRing=mountRing(projects)
  bindDemo(t)
  const cover=get('.cover canvas')
  if(cover&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -92,11 +97,11 @@ function render(reset=true){
  if(reset)scrollTo(0,id==='work'?get('#work').offsetTop:0)
 }
 const dialog=get('dialog')
-dialog.onclick=()=>dialog.close()
+bindImages(dialog,t)
 document.addEventListener('click',event=>{
  const el=event.target.closest('button,a')
  if(!el)return
- const {lang:language,group,image}=el.dataset
+ const {lang:language,group}=el.dataset
  if(language!==undefined){
   lang=Number(language)
   localStorage.setItem('lang',codes[lang])
@@ -108,12 +113,7 @@ document.addEventListener('click',event=>{
   get('#gallery').innerHTML=gallery()
   document.querySelectorAll('#gallery canvas').forEach(el=>artwork(el))
  }
- if(image){
-  get('dialog img').src='assets/'+image+'.webp'
-  get('dialog img').alt=el.querySelector('img').alt
-  dialog.showModal()
- }
- if(el.hash&&el.hash===location.hash)render()
+ if(!event.defaultPrevented&&el.hash&&el.hash===location.hash)render()
 })
 window.addEventListener('hashchange',()=>{dialog.close();render()})
 render()

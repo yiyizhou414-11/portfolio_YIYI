@@ -30,7 +30,7 @@ export const projects = [
  role:['企业 UX 设计实习 · 采购系统','Enterprise UX internship · Procurement','Tirocinio UX · Acquisti aziendali'],
  chapters:[
  [['让填表人可以回头看','Designing for revision','Progettare per le correzioni'],
- ['创建采购申请时，基本信息、类型、明细和附件彼此关联。逐步填写让回查前面的选择很费力。我把步骤条改为页内分区导航，让申请人可以跳回任一区块核对信息，再继续编辑。','Basic information, purchase type, line items and attachments depend on each other. A wizard made earlier decisions expensive to revisit. I replaced the stepper with section navigation so applicants could check a choice and keep editing.','Dati generali, tipo di acquisto, voci e allegati sono collegati. Una procedura a passi rendeva difficile rivedere le scelte. Ho sostituito i passi con una navigazione per sezioni per controllare i dati durante la modifica.'],'ux'],
+ ['创建采购申请时，基本信息、类型、明细和附件彼此关联。逐步填写让回查前面的选择很费力。我把步骤条改为页内分区导航，让申请人可以跳回任一区块核对信息，再继续编辑。','Basic information, purchase type, line items and attachments depend on each other. A wizard made earlier decisions expensive to revisit. I replaced the stepper with section navigation so applicants could check a choice and keep editing.','Dati generali, tipo di acquisto, voci e allegati sono collegati. Una procedura a passi rendeva difficile rivedere le scelte. Ho sostituito i passi con una navigazione per sezioni per controllare i dati durante la modifica.'],['ux','nav']],
  [['跨业务域的共同语言','Patterns across domains','Un linguaggio comune'],
  ['我也参与了合作伙伴、合同和寻源模块。团队三名设计师用一个半月产出 360 多个页面，沉淀 15 个以上业务组件。对我而言，最有价值的工作是识别哪些字段与操作可以跨流程复用。','I also worked on partners, contracts and sourcing. In six weeks our three-person design team produced over 360 screens and at least 15 reusable components. My focus was identifying which fields and actions could travel across flows.','Ho lavorato anche su partner, contratti e ricerca di fornitori. In sei settimane il team di tre designer ha prodotto oltre 360 schermate e almeno 15 componenti. Mi sono concentrata sui campi e sulle azioni riutilizzabili.']]
  ]},
@@ -45,41 +45,23 @@ export const projects = [
  ['人气、收藏和环境榜单分别响应不同的选店理由。进入详情后，营业状态、距离、人均消费和导航集中出现，让读者在出发前完成最后一次判断。','Popularity, saves and atmosphere offer distinct reasons to choose. The place page brings hours, distance, average spend and directions together for the final decision.','Popolarità, salvataggi e atmosfera suggeriscono criteri diversi. Orari, distanza, spesa media e indicazioni si trovano insieme nella scheda del locale.'],'mobile']
  ]},
 {
- id:'double',name:'Double Signature',year:'2022–23',group:2,place:'Dergano · Milano',cover:'ds',
+ id:'double',name:'Double Signature',year:'2022–23',group:2,place:'Dergano · Milano',cover:'makers',
  intro:['让米兰的年轻创作者和老手艺人在同一件作品上署名。','Two generations of makers sign one object.','Due generazioni di artigiani firmano un solo oggetto.'],
  role:['米兰理工大学 · 三人合作服务设计','Politecnico di Milano · Service design, team of three','Politecnico di Milano · Service design in tre'],
  chapters:[
  [['打开街区里的工作坊','Opening the workshop','Aprire la bottega'],
- ['Dergano 的手艺人拥有工具和经验，却常在街面看不到的工作室里独自工作。我们为 30 岁以下的年轻创作者设计流动合作计划，让他们带着一个具体的创作意图进入工作坊。','Dergano makers had tools and expertise but often worked out of sight. We designed a mobility programme that brought creators under thirty into local workshops with a specific idea to explore.','A Dergano gli artigiani disponevano di strumenti e competenze ma lavoravano spesso lontano dalla strada. Abbiamo ideato un programma di mobilità per portare giovani creativi sotto i trent’anni nelle botteghe con una proposta concreta.'],'service'],
+ ['Dergano 的手艺人拥有工具和经验，却常在街面看不到的工作室里独自工作。我们为 30 岁以下的年轻创作者设计流动合作计划，让他们带着一个具体的创作意图进入工作坊。','Dergano makers had tools and expertise but often worked out of sight. We designed a mobility programme that brought creators under thirty into local workshops with a specific idea to explore.','A Dergano gli artigiani disponevano di strumenti e competenze ma lavoravano spesso lontano dalla strada. Abbiamo ideato un programma di mobilità per portare giovani creativi sotto i trent’anni nelle botteghe con una proposta concreta.'],['story','service']],
  [['共同署名是一条服务规则','Credit as a service rule','La firma come regola del servizio'],
- ['我们跟随年轻艺术家 Ambra 的故事，把报名、结对、共享设备、制作和展览画进服务蓝图。双重署名让双方的贡献在展示时都能被看见。桌面模型帮助我们向观众解释合作关系。','We followed Ambra, a young artist, from application and pairing to shared tools, fabrication and exhibition. Two signatures made both contributions visible. A tabletop model helped visitors trace the partnership.','Con la storia di Ambra abbiamo tracciato candidatura, abbinamento, uso degli strumenti, produzione e mostra. Due firme rendono visibili entrambi i contributi. Un modello da tavolo racconta la collaborazione ai visitatori.'],'show']
+ ['我们跟随年轻艺术家 Ambra 的故事，把报名、结对、共享设备、制作和展览画进服务蓝图。双重署名让双方的贡献在展示时都能被看见。桌面模型帮助我们向观众解释合作关系。','We followed Ambra, a young artist, from application and pairing to shared tools, fabrication and exhibition. Two signatures made both contributions visible. A tabletop model helped visitors trace the partnership.','Con la storia di Ambra abbiamo tracciato candidatura, abbinamento, uso degli strumenti, produzione e mostra. Due firme rendono visibili entrambi i contributi. Un modello da tavolo racconta la collaborazione ai visitatori.'],['ceramic','craft','show']]
  ]},
 {
- id:'perif',name:'Perif Hub',year:'2022',group:2,place:'San Siro · Milano',cover:'sound',
+ id:'perif',name:'Perif Hub',year:'2022',group:2,place:'San Siro · Milano',cover:'perif',
  intro:['一间闲置超市，一条从说唱课堂到舞台的路径。','From an empty supermarket to a neighbourhood stage.','Da un supermercato vuoto a un palco di quartiere.'],
  role:['社区调研、服务蓝图、视频与测试','Community research, blueprint, film and testing','Ricerca sul territorio, blueprint, video e test'],
  chapters:[
  [['先听社区怎么说','Listening in San Siro','Ascoltare San Siro'],
- ['在米兰理工 Off Campus 项目中，我参与社区观察和焦点小组。我们从当地说唱文化出发，设想一间能容纳课堂、共享录音室和表演舞台的社区空间。','Through the Politecnico Off Campus project I joined field observation and focus groups. Local rap culture inspired a space linking classes, a shared studio and a stage.','Nel progetto Off Campus del Politecnico ho partecipato a osservazioni e focus group. Dalla cultura rap locale è nato uno spazio con corsi, studio condiviso e palco.']],
+ ['在米兰理工 Off Campus 项目中，我参与社区观察和焦点小组。我们从当地说唱文化出发，设想一间能容纳课堂、共享录音室和表演舞台的社区空间。','Through the Politecnico Off Campus project I joined field observation and focus groups. Local rap culture inspired a space linking classes, a shared studio and a stage.','Nel progetto Off Campus del Politecnico ho partecipato a osservazioni e focus group. Dalla cultura rap locale è nato uno spazio con corsi, studio condiviso e palco.'],'plan'],
  [['把房间连成一次体验','Connecting the rooms','Collegare gli spazi'],
- ['我用人物画像和故事板追踪第一次来访的人，再把学习、录音和演出的衔接画进旅程图。视频原型把抽象的服务步骤变成可供参与者讨论和测试的场景。','I mapped a first visit through personas and storyboards, then connected learning, recording and performing in a journey map. A film prototype gave participants concrete scenes to discuss and test.','Con personas e storyboard ho seguito la prima visita, collegando studio, registrazione ed esibizione nella mappa del percorso. Il video ha reso le scene del servizio discutibili e verificabili.']]
- ]},
-{
- id:'studio',name:'Studio Notes',year:'2022–23',group:3,place:'Milano · Shanghai',cover:'film',
- intro:['从手工绘制到生成图像，企业视觉怎样保持一致？','How do generated images fit a visual identity?','Come integrare immagini generate in un’identità visiva?'],
- role:['视觉设计、动效与生成实验','Visual design, motion and generative studies','Design visivo, motion e sperimentazione generativa'],
- chapters:[
- [['同一主题的不同尺度','One campaign, several scales','Una campagna, diverse scale'],
- ['为数字化调研制作运营物料时，我在横幅和长图之间重新分配标题、插画与行动信息。画幅改变后，优先保留一眼能读出的调查主题。','For a digital capability survey I rearranged headlines, illustrations and calls to action between banners and vertical posters. Each format needed to communicate the subject at a glance.','Per un sondaggio sulle competenze digitali ho ricomposto titoli, illustrazioni e inviti tra banner e manifesti verticali, mantenendo leggibile il tema.'],'poster'],
- [['一张好图能否再做一次？','Can the image be repeated?','Si può ripetere il risultato?'],
- ['我测试了参考图、种子和描述词对三维头图的影响。材质细节容易出现，精确配色和统一风格较难复现。我把这两个维度单列为业务使用前的检查项。','I tested reference images, seeds and prompts for 3D banners. Material detail came easily, but precise colour and consistent style proved elusive. I made both explicit checks before production.','Ho provato immagini guida, seed e descrizioni per banner 3D. I dettagli dei materiali riuscivano bene, mentre colore preciso e coerenza erano difficili da replicare. Li ho inclusi tra i controlli prima della produzione.'],'ai']
- ]},
-{
- id:'qingtian',name:'Qingtian',year:'2022',group:3,place:'Tsinghua × Roblox',cover:'game',
- intro:['在未来世界里重新发现青田的稻鱼共生。','Rediscovering rice–fish farming through play.','Riscoprire la risipiscicoltura attraverso il gioco.'],
- role:['世界观、交互流程与游戏界面','Worldbuilding, interaction flows and game UI','Ambientazione, flussi e interfaccia di gioco'],
- chapters:[
- [['从地方知识到游戏世界','A landscape as a game world','Il paesaggio come mondo di gioco'],
- ['浙江青田的稻田里，鱼与水稻共享同一片水域。我们从这个关系出发，在 Roblox 里用未来视角讲述传统农业。我负责背景设定、交互流程和界面，项目入选训练营优秀作品。','In Qingtian, fish and rice share the same water. We used this relationship to imagine a future world on Roblox. I designed the setting, interaction flow and interface. The project was recognised by the programme.','A Qingtian pesci e riso condividono la stessa acqua. Abbiamo immaginato un mondo futuro su Roblox. Ho curato ambientazione, flusso e interfaccia. Il progetto è stato premiato dal programma.']]
+ ['我用人物画像和故事板追踪第一次来访的人，再把学习、录音和演出的衔接画进旅程图。视频原型把抽象的服务步骤变成可供参与者讨论和测试的场景。','I mapped a first visit through personas and storyboards, then connected learning, recording and performing in a journey map. A film prototype gave participants concrete scenes to discuss and test.','Con personas e storyboard ho seguito la prima visita, collegando studio, registrazione ed esibizione nella mappa del percorso. Il video ha reso le scene del servizio discutibili e verificabili.'],'space']
  ]}
 ]

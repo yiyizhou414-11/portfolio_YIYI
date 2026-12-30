@@ -1,6 +1,12 @@
 const captions={
- mind:['画板定位与逐条反馈，脱敏重绘示意','Frame annotations and feedback, anonymized reconstruction','Annotazioni e feedback, ricostruzione anonimizzata'],
- flow:['分析列表与任务状态，脱敏重绘示意，数据为虚构示例','Analysis and task states, anonymized reconstruction with fictional data','Analisi e stati delle attività, ricostruzione anonimizzata con dati fittizi'],
+ "review-feedback":["视觉评审样例 / 选择「没用」后，原因必填，截图选填。","Visual review sample / A negative rating requires a reason. A screenshot is optional.","Esempio di revisione visiva / Un giudizio negativo richiede un motivo. Lo screenshot è facoltativo."],
+ "review-match":["案例推荐卡片 / 上方是当前稿的问题，下方是可以借用的做法。","Recommendation card / The current problem appears above the approach worth borrowing.","Scheda di riferimento / Prima il problema riscontrato, poi la soluzione da cui prendere spunto."],
+ "review-modes":["视觉报告样例 / 三个维度分别追问重点、判断依据与辨识度。","Visual report sample / Three checks cover focus, evidence and legibility.","Esempio di rapporto visivo / Tre verifiche su priorità, evidenze e leggibilità."],
+ "review-gray":["视觉报告局部 / 原色与灰度并排核对，右侧保留判断和验收方法。","Report detail / Compare the original and grayscale views against the reasoning and test on the right.","Dettaglio del rapporto / Confronto tra colori e scala di grigi con motivazione e verifica a destra."],
+ "analysis-filter":["我的分析 / 1200 px，筛选区运行截图。","My analysis / Running Vue filter panel at 1200 px.","Le mie analisi / Filtri della pagina Vue in esecuzione a 1200 px."],
+ "analysis-tasks":["我的分析 / 1536 px，本地 Vue 预览使用样例数据。","My analysis / Local Vue preview at 1536 px with sample data.","Le mie analisi / Anteprima Vue locale a 1536 px con dati di esempio."],
+ "analysis-small":["我的分析 / 900 px，第二列筛选字段超出视口。","My analysis / At 900 px the second column extends beyond the viewport.","Le mie analisi / A 900 px la seconda colonna supera la larghezza visibile."],
+
  makers:['Double Signature 项目主视觉','Double Signature campaign','Identità di Double Signature'],
  ceramic:['作品与共同签名','The object and its signatures','L’oggetto e le firme'],
  craft:['工坊系列海报','Workshop poster','Manifesto della bottega'],

@@ -1,4 +1,6 @@
 const captions={
+ mind:['画板定位与逐条反馈，脱敏重绘示意','Frame annotations and feedback, anonymized reconstruction','Annotazioni e feedback, ricostruzione anonimizzata'],
+ flow:['分析列表与任务状态，脱敏重绘示意，数据为虚构示例','Analysis and task states, anonymized reconstruction with fictional data','Analisi e stati delle attività, ricostruzione anonimizzata con dati fittizi'],
  makers:['Double Signature 项目主视觉','Double Signature campaign','Identità di Double Signature'],
  ceramic:['作品与共同签名','The object and its signatures','L’oggetto e le firme'],
  craft:['工坊系列海报','Workshop poster','Manifesto della bottega'],

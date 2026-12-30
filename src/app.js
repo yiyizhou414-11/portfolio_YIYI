@@ -1,5 +1,5 @@
 import {ringHTML,mountRing} from './ring.js?v=5'
-import {plate,bindImages,photo,hydrateImages} from './images.js?v=4'
+import {plate,bindImages,photo,hydrateImages} from './images.js?v=5'
 let disposeRing
 import {demo,bindDemo} from './demo.js'
 import {projects} from './projects.js?v=3'
@@ -14,45 +14,12 @@ const about=()=>t('关于我','About','Profilo')
 const log=()=>t('阶段记录','Milestones','Percorso')
 const groups=[['企业 AI','Enterprise AI','IA aziendale'],['数字产品','Digital products','Prodotti digitali'],['社区与服务','Community & service','Comunità e servizi']]
 let filter=-1
-let frame
-const media=(key,alt)=>['mind','flow','sound'].includes(key)
- ? '<canvas width="1100" height="680" data-art="'+key+'" aria-label="'+alt+'"></canvas>'
- : photo(key,alt)
-function artwork(canvas,phase=0){
- const c=canvas.getContext('2d'), key=canvas.dataset.art
- c.save()
- c.translate(550,340)
- c.fillStyle=key==='mind'?'#203ef5':key==='flow'?'#ff572e':'#131417'
- c.fillRect(-550,-340,1100,680)
- c.strokeStyle=key==='sound'?'#baff42':'white'
- c.lineWidth=2
- for(let i=0;i<110;i++){
-  const u=i/110,a=u*Math.PI*2
-  c.save()
-  c.beginPath()
-  if(key==='mind'){
-   c.ellipse(210*Math.cos(a),105*Math.sin(a),203,102,1.5*a+phase+.6,0,2*Math.PI)
-  }else if(key==='flow'){
-   c.translate(0,183-366*u)
-   c.scale(1,.37)
-   c.rotate(.35+Math.sin(u*3.14+phase)*.8)
-   c.roundRect(-266,-266,532,532,40)
-  }else{
-   c.translate((u-.5)*920,0)
-   const h=42+190*Math.pow(Math.sin(a*2+phase),2)*Math.sin(u*Math.PI)
-   c.ellipse(0,0,26,h,.2,0,2*Math.PI)
-  }
-  c.stroke()
-  c.restore()
- }
- c.restore()
-}
 function gallery(){
  return '<div class="grid">'+projects.filter(p=>filter===-1||filter===p.group).map(p=>
- '<a class="tile" href="#/'+p.id+'"><figure class="art-'+p.cover+'">'+media(p.cover,p.name)+'</figure><div class="row"><h2>'+p.name+'</h2><small>'+p.year+'</small></div><p>'+t(...p.intro)+'</p></a>').join('')+'</div>'
+ '<a class="tile" href="#/'+p.id+'"><figure class="art-'+p.cover+'">'+photo(p.cover,p.name)+'</figure><div class="row"><h2>'+p.name+'</h2><small>'+p.year+'</small></div><p>'+t(...p.intro)+'</p></a>').join('')+'</div>'
 }
 function home(){
- return '<section class="hero"><h1>ZHOU YIYI</h1><div class="row"><span>AI Product Designer Expert</span><i>Milano &nbsp; / &nbsp; Beijing</i><span>'+t('拖动浏览作品','Drag to explore','Trascina per esplorare')+'</span></div>'+ringHTML(t,media)+'</section><section id="work"><div class="statement"><i>周伊依</i><p>'+t('我在北京设计企业 AI 产品。在米兰，我从手艺人的工坊和社区说唱文化里学习服务设计。两种工作都从同一个问题开始，怎样把一个人凭经验做出的判断，变成更多人能用的方法？','I design enterprise AI in Beijing. In Milan I studied how craft workshops and rap culture shape neighbourhoods. Both begin with a question. How can one person’s know-how become a method others can use?','Progetto prodotti di IA per le imprese a Pechino. A Milano ho studiato il ruolo delle botteghe e del rap nei quartieri. Come trasformare l’esperienza di una persona in un metodo utile a molti?')+'</p></div><div class="filters">'+[[ '全部作品','All work','Tutti'],...groups].map((g,i)=>'<button data-group="'+(i-1)+'" aria-pressed="'+(i-1===filter)+'">'+t(...g)+'</button>').join('')+'</div><div id="gallery">'+gallery()+'</div></section>'
+ return '<section class="hero"><h1>ZHOU YIYI</h1><div class="row"><span>AI Product Designer Expert</span><i>Milano &nbsp; / &nbsp; Beijing</i><span>'+t('拖动浏览作品','Drag to explore','Trascina per esplorare')+'</span></div>'+ringHTML(t,photo)+'</section><section id="work"><div class="statement"><i>周伊依</i><p>'+t('我在北京设计企业 AI 产品。在米兰，我从手艺人的工坊和社区说唱文化里学习服务设计。两种工作都从同一个问题开始，怎样把一个人凭经验做出的判断，变成更多人能用的方法？','I design enterprise AI in Beijing. In Milan I studied how craft workshops and rap culture shape neighbourhoods. Both begin with a question. How can one person’s know-how become a method others can use?','Progetto prodotti di IA per le imprese a Pechino. A Milano ho studiato il ruolo delle botteghe e del rap nei quartieri. Come trasformare l’esperienza di una persona in un metodo utile a molti?')+'</p></div><div class="filters">'+[[ '全部作品','All work','Tutti'],...groups].map((g,i)=>'<button data-group="'+(i-1)+'" aria-pressed="'+(i-1===filter)+'">'+t(...g)+'</button>').join('')+'</div><div id="gallery">'+gallery()+'</div></section>'
 }
 function rows(items){
  return items.map(([date,title,body])=>'<article><small>'+date+'</small><div><h2>'+(Array.isArray(title)?t(...title):title)+'</h2><p>'+t(...body)+'</p></div></article>').join('')
@@ -73,12 +40,11 @@ function detail(p,history){
    '<div class="plates '+p.id+'">'+images.map(key=>plate(key,t)).join('')+'</div>'
  }).join('')
  return '<section class="case"><small>'+p.place+' &nbsp; / &nbsp; '+p.year+'</small><h1>'+p.name+'</h1><p class="lead">'+t(...p.intro)+'</p>'+tabs+
- (history?rows(journal[p.id]):'<div class="role">'+t(...p.role)+'</div><div class="cover art-'+p.cover+'">'+(p.group?plate(p.cover,t):media(p.cover,p.name))+'</div>'+chapters)+
- '<div class="end">'+(journal[p.id]&&!history?'<a href="#/'+p.id+'/journal">'+log()+'</a>':'')+'<a href="#/'+next.id+'">'+t('下一项目','Next project','Progetto successivo')+' · '+next.name+'</a></div></section>'
+ (history?rows(journal[p.id]):'<div class="role">'+t(...p.role)+'</div><div class="cover art-'+p.cover+'">'+plate(p.cover,t)+'</div>'+chapters)+
+ '<div class="end">'+(journal[p.id]&&!history?'<a href="#/'+p.id+'/journal">'+log()+'</a>':'')+'<a href="#/'+next.id+'">'+t('下一项目','Next project','Progetto successivo')+' / '+next.name+'</a></div></section>'
 }
 function render(reset=true){
  disposeRing?.()
- cancelAnimationFrame(frame)
  const [,id,sub]=location.hash.split('/')
  const p=projects.find(item=>item.id===id)
  document.documentElement.lang=codes[lang]
@@ -86,15 +52,9 @@ function render(reset=true){
  get('header').innerHTML='<a class="mark" href="#/" aria-label="ZHOU YIYI">✳</a><nav><a href="#/work">'+work()+'</a><a href="#/about">'+about()+'</a></nav><nav>'+['中文','EN','IT'].map((label,i)=>'<button data-lang="'+i+'" aria-pressed="'+(i===lang)+'">'+label+'</button>').join('')+'</nav>'
  get('main').innerHTML=p?detail(p,sub==='journal'&&journal[id]):id==='about'?bio():home()
  get('footer').innerHTML='<a href="#/">© ZHOU YIYI</a><a href="https://github.com/yiyizhou414-11/portfolio_YIYI">GitHub</a>'
- document.querySelectorAll('canvas').forEach(el=>artwork(el))
  disposeRing=mountRing(projects)
  hydrateImages()
  bindDemo(t)
- const cover=get('.cover canvas')
- if(cover&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  function animate(ms){artwork(cover,ms*.00026);frame=requestAnimationFrame(animate)}
-  frame=requestAnimationFrame(animate)
- }
  if(reset)scrollTo(0,id==='work'?get('#work').offsetTop:0)
 }
 const dialog=get('dialog')
@@ -113,7 +73,6 @@ document.addEventListener('click',event=>{
   document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b===el))
   get('#gallery').innerHTML=gallery()
   hydrateImages()
-  document.querySelectorAll('#gallery canvas').forEach(el=>artwork(el))
  }
  if(!event.defaultPrevented&&el.hash&&el.hash===location.hash)render()
 })
